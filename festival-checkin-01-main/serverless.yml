@@ -96,7 +96,7 @@ resources:
     TablaObras:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: OBRAS
+        TableName: OBRAS_examen-ch22-20261203
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: OBRA_ID
@@ -107,7 +107,7 @@ resources:
     TablaIncidencias:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: INCIDENCIAS
+        TableName: INCIDENCIAS_examen-ch22-20261203
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: INCIDENCIA_ID
@@ -133,7 +133,7 @@ resources:
     FestivalCheckInEventos:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: FCI_EVENTOS_${self:provider.stage}
+        TableName: MEDIDAS_CORRECTIVAS_examen-ch22-20261203
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: EVENT_ID
@@ -168,7 +168,7 @@ resources:
     FestivalCheckInUsuarios:
       Type: AWS::DynamoDB::Table
       Properties:
-        TableName: FCI_USUARIOS_${self:provider.stage}
+        TableName: INCIDENCIAS_MEDIDA_examen-ch22-20261203
         BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
           - AttributeName: USER_ID
