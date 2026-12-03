@@ -14,10 +14,10 @@ import { buscarEventoService } from './service.mjs';
  * @example HTTP desde la terminal con la URL del despliegue en api_url.
  * curl -i "$api_url/events/1"
  */
-export async function buscarEventoHandler(event) {
-  const esHttp = Boolean(event?.requestContext?.http);
+export async function buscarEventoHandler(buscarEvento) {
+  const esHttp = Boolean(buscarEvento?.requestContext?.http);
   try {
-    const eventId = esHttp ? Number(event.pathParameters.eventId) : event?.eventId;
+    const eventId = esHttp ? Number(buscarEvento.pathParameters.eventId) : buscarEvento?.eventId;
     if (!Number.isSafeInteger(eventId) || eventId < 1) {
       throw new Error('Indica un ID de evento entero positivo');
     }

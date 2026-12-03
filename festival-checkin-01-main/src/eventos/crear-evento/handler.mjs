@@ -16,10 +16,10 @@ import { crearEventoService } from './service.mjs';
  *   -H 'Content-Type: application/json' \
  *   -d '{"eventId": 3, "title": "Concierto de aula"}'
  */
-export async function handler(event) {
-  const esHttp = Boolean(event?.requestContext?.http);
+export async function handler(crearEvento) {
+  const esHttp = Boolean(crearEvento?.requestContext?.http);
   try {
-    const { eventId, title } = esHttp ? JSON.parse(event.body) : (event ?? {});
+    const { eventId, title } = esHttp ? JSON.parse(crearEvento.body) : (crearEvento ?? {});
     const resultado = await crearEventoService(eventId, title);
     return esHttp ? json(201, resultado) : resultado;
   } catch (error) {

@@ -1,4 +1,5 @@
 import { json, responderErrorHttp } from '../../http/respuesta.mjs';
+import { buscarEventoHandler } from '../buscar-evento/handler.mjs';
 import { listarEventosService } from './service.mjs';
 
 /**
@@ -16,10 +17,10 @@ import { listarEventosService } from './service.mjs';
  * # Para pedir la página siguiente, usa el siguienteCursor que recibiste.
  * curl -i "$api_url/events?cursor=3"
  */
-export async function listarEventosHandler(event) {
-  const esHttp = Boolean(event?.requestContext?.http);
+export async function listarEventosHandler(listarEventos) {
+  const esHttp = Boolean(buscarEvento?.requestContext?.http);
   try {
-    const cursor = esHttp ? event.queryStringParameters?.cursor : event?.cursor;
+    const cursor = esHttp ? listarEventos.queryStringParameters?.cursor : buscarEvento?.cursor;
     const resultado = await listarEventosService(cursor);
     return esHttp ? json(200, resultado) : resultado;
   } catch (error) {
